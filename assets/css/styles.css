@@ -1501,9 +1501,60 @@ html:lang(zh) .content .post-content li {
     background: #0e0c0a;
 }
 
+/* YouTube Videos page */
+.videos-page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding-bottom: 2rem;
+}
+
+.videos-page h1 {
+    margin: 0 0 1rem;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-align: center;
+}
+
+.videos-intro {
+    max-width: 660px;
+    margin: 0 auto 2.25rem;
+    color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.75;
+    text-align: center;
+}
+
+.video-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.video-meta {
+    margin-bottom: 0.35rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.videos-back {
+    text-align: center;
+}
+
 @media (max-width: 768px) {
     .artifact-feature {
         grid-template-columns: 1fr;
         gap: 1rem;
+    }
+
+    .videos-page h1 {
+        font-size: 2rem;
+    }
+
+    .videos-intro {
+        text-align: left;
     }
 }

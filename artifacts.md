@@ -10,17 +10,11 @@ title: Artifacts
   <p class="projects-desc" data-lang="zh">写作与创意项目</p>
 
   <div class="projects-grid">
-    <div class="project-card project-card--multi" data-lang="zh">
-      <a href="https://www.youtube.com/watch?v=4_y7HIGa1bk" class="project-card__art-link" target="_blank" rel="noopener">
-        <img class="project-card__art project-card__art--slide" src="{{ '/assets/images/artifacts/gemm-zh.png' | relative_url }}" alt="矩阵乘法 GEMM · 大模型的心脏" loading="lazy">
-      </a>
-      <h2>矩阵乘法 GEMM · 大模型的心脏</h2>
-      <p>从 4×4 例子、GPU 硬件、算子融合到 Roofline 模型</p>
-      <div class="artifact-links artifact-links--center">
-        <a href="https://www.youtube.com/watch?v=4_y7HIGa1bk" class="artifact-link artifact-link--primary" target="_blank" rel="noopener">YouTube 视频 ↗</a>
-        <a href="{{ '/slides/?deck=gemm' | relative_url }}" class="artifact-link" target="_blank" rel="noopener">交互式讲义 →</a>
-      </div>
-    </div>
+    <a href="{{ '/videos' | relative_url }}" class="project-card" data-lang="zh">
+      <img class="project-card__art project-card__art--slide" src="{{ '/assets/images/artifacts/gemm-zh.png' | relative_url }}" alt="YouTube 视频" loading="lazy">
+      <h2>YouTube 视频</h2>
+      <p>大模型底层算力、Ilya Top 30 论文精读与 AI 观察 · 共 7 期</p>
+    </a>
 
     <a href="https://fiction.jinspire.dev/zh/" class="project-card" data-lang="zh" target="_blank" rel="noopener">
       <img class="project-card__art" src="{{ '/assets/images/artifacts/fiction.jpg' | relative_url }}" alt="" loading="lazy">
