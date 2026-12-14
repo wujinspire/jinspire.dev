@@ -33,17 +33,104 @@ layout: default
     >项目 →</a>
 </section>
 
-<section class="catalog">
-{% for post in site.posts %}
-    <a class="post-card" href="{{ post.url | relative_url }}" data-lang="{{ post.lang | default: 'en' }}">
-        <time class="post-card__date" datetime="{{ post.date | date_to_xmlschema }}">
-            {% if post.lang == 'zh' %}
-                {{ post.date | date: "%Y年%m月%d日" }}
-            {% else %}
-                {{ post.date | date: "%b %d, %Y" }}
-            {% endif %}
-        </time>
-        <h2 class="post-card__title">{{ post.title }}</h2>
-    </a>
-{% endfor %}
+<section class="home-section">
+    <h2 class="section-label" data-lang="en">Artifact</h2>
+    <h2 class="section-label" data-lang="zh">Artifact</h2>
+
+    <div class="artifact-feature" data-lang="en">
+        <a
+            href="{{ '/slides/?deck=gemm-en' | relative_url }}"
+            class="artifact-feature__thumb"
+            target="_blank"
+            rel="noopener"
+        >
+            <img
+                src="{{ '/assets/images/artifacts/gemm-en.png' | relative_url }}"
+                alt="Matrix Multiply (GEMM) interactive slides"
+                loading="lazy"
+            >
+        </a>
+        <div class="artifact-feature__body">
+            <h3 class="artifact-feature__title">
+                <a
+                    href="{{ '/slides/?deck=gemm-en' | relative_url }}"
+                    target="_blank"
+                    rel="noopener"
+                >Matrix Multiply (GEMM) · The Heart of LLMs</a>
+            </h3>
+            <p class="artifact-feature__desc">
+                Behind every token an LLM generates, GPUs are burning through matrix
+                multiplications—an interactive walkthrough from a 4×4 example to GPU
+                hardware, fusion, and the Roofline model.
+            </p>
+            <div class="artifact-links">
+                <a
+                    href="{{ '/slides/?deck=gemm-en' | relative_url }}"
+                    class="artifact-link artifact-link--primary"
+                    target="_blank"
+                    rel="noopener"
+                >Interactive Slides →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="artifact-feature" data-lang="zh">
+        <a
+            href="https://www.youtube.com/watch?v=4_y7HIGa1bk"
+            class="artifact-feature__thumb"
+            target="_blank"
+            rel="noopener"
+        >
+            <img
+                src="{{ '/assets/images/artifacts/gemm-zh.png' | relative_url }}"
+                alt="矩阵乘法 GEMM · 大模型的心脏"
+                loading="lazy"
+            >
+        </a>
+        <div class="artifact-feature__body">
+            <h3 class="artifact-feature__title">
+                <a
+                    href="https://www.youtube.com/watch?v=4_y7HIGa1bk"
+                    target="_blank"
+                    rel="noopener"
+                >矩阵乘法 GEMM · 大模型的心脏</a>
+            </h3>
+            <p class="artifact-feature__desc">
+                大模型吐出的每一个 token，背后都是 GPU 狂飙的矩阵乘法。从 4×4 例子、GPU 硬件、算子融合到 Roofline 模型一图打通。
+            </p>
+            <div class="artifact-links">
+                <a
+                    href="https://www.youtube.com/watch?v=4_y7HIGa1bk"
+                    class="artifact-link artifact-link--primary"
+                    target="_blank"
+                    rel="noopener"
+                >YouTube 视频 ↗</a>
+                <a
+                    href="{{ '/slides/?deck=gemm' | relative_url }}"
+                    class="artifact-link"
+                    target="_blank"
+                    rel="noopener"
+                >交互式讲义 →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="home-section">
+    <h2 class="section-label" data-lang="en">Writing</h2>
+    <h2 class="section-label" data-lang="zh">文章</h2>
+    <div class="catalog">
+    {% for post in site.posts %}
+        <a class="post-card" href="{{ post.url | relative_url }}" data-lang="{{ post.lang | default: 'en' }}">
+            <time class="post-card__date" datetime="{{ post.date | date_to_xmlschema }}">
+                {% if post.lang == 'zh' %}
+                    {{ post.date | date: "%Y年%m月%d日" }}
+                {% else %}
+                    {{ post.date | date: "%b %d, %Y" }}
+                {% endif %}
+            </time>
+            <h2 class="post-card__title">{{ post.title }}</h2>
+        </a>
+    {% endfor %}
+    </div>
 </section>
