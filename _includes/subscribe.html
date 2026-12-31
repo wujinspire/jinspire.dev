@@ -1,0 +1,102 @@
+<form id="subscribe" class="subscribe" method="post">
+    <div class="subscribe-row" hidden>
+        <label for="subscribe-email">
+            <span lang="en">Get Jin’s updates by email</span>
+            <span lang="zh">通过邮件接收武进的最新动态</span>
+        </label>
+        <div class="subscribe-fields">
+            <input
+                id="subscribe-email"
+                type="email"
+                name="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                maxlength="254"
+                pattern=".+@.+\..+"
+                required
+            >
+            <input name="website" tabindex="-1" autocomplete="off" hidden>
+            <button type="submit">
+                <span lang="en">Subscribe</span>
+                <span lang="zh">订阅</span>
+            </button>
+        </div>
+    </div>
+    <div role="status">
+        <p class="subscribe-success" hidden>
+            <span lang="en">Thanks for subscribing!</span>
+            <span lang="zh">订阅成功，谢谢关注！</span>
+        </p>
+        <p class="subscribe-invalid" hidden>
+            <span lang="en">Please check your email address.</span>
+            <span lang="zh">请检查邮箱地址。</span>
+        </p>
+        <p class="subscribe-fallback">
+            <span lang="en">Form unavailable. Try again or</span>
+            <span lang="zh">暂时无法提交，请稍后重试或</span>
+            <a href="mailto:{{ site.email }}?subject=Subscribe%20to%20Jinspire">
+                <span lang="en">email Jin to subscribe</span>
+                <span lang="zh">发邮件订阅</span>
+            </a>
+        </p>
+    </div>
+</form>
+<script>
+(() => {
+    const form = document.getElementById('subscribe');
+    const row = form.querySelector('.subscribe-row');
+    const button = form.querySelector('button');
+    const email = form.elements.email;
+    const fallback = form.querySelector('.subscribe-fallback');
+    const invalid = form.querySelector('.subscribe-invalid');
+
+    function request(name, data) {
+        return fetch('https://kevhqfezggszlrqwgeto.supabase.co/rest/v1/rpc/' + name, {
+            method: data ? 'POST' : 'GET',
+            headers: {
+                apikey: 'sb_publishable_jnK4ERjQvnNGmN_xDpBH6Q_MCwKNTfg',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data),
+            referrerPolicy: 'no-referrer',
+            signal: AbortSignal.timeout?.(10000)
+        }).catch(() => null);
+    }
+
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (button.disabled || form.elements.website.value) return;
+        invalid.hidden = fallback.hidden = true;
+        email.readOnly = button.disabled = true;
+        const response = await request('subscribe', {
+            email: email.value,
+            language: document.documentElement.lang
+        });
+
+        if (response?.ok) {
+            form.reset();
+            row.hidden = true;
+            form.querySelector('.subscribe-success').hidden = false;
+            return;
+        }
+        email.readOnly = button.disabled = false;
+        if (response?.status === 400) {
+            invalid.hidden = false;
+            email.focus();
+        } else {
+            fallback.hidden = false;
+        }
+    });
+
+    fallback.hidden = true;
+    row.hidden = false;
+    const observer = new IntersectionObserver(async ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        const response = await request('subscriptions_open');
+        const open = response?.ok && await response.json();
+        if (!open && !button.disabled) fallback.hidden = false;
+    });
+    observer.observe(form);
+})();
+</script>

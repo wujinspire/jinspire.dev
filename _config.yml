@@ -19,6 +19,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - node_modules/
+  - supabase/
   - vendor/bundle/
   - vendor/cache/
   - vendor/gems/

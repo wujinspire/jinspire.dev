@@ -1363,6 +1363,92 @@ html:lang(zh) .content .post-content li {
     }
 }
 
+.subscribe {
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+.home-intro + .subscribe {
+    padding: 1.15rem 0;
+    border-block: 1px solid var(--line);
+}
+
+.subscribe ~ footer {
+    margin-top: 2rem;
+}
+
+.subscribe:lang(zh) [lang="en"],
+.subscribe:lang(en) [lang="zh"] {
+    display: none;
+}
+
+.subscribe-row:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+}
+
+.subscribe label,
+.subscribe-success {
+    font: 1.2rem/1.35 Georgia, "Times New Roman", serif;
+}
+
+.subscribe-fields {
+    display: flex;
+    gap: 0.5rem;
+    flex: 1 0 min(100%, 20rem);
+}
+
+.subscribe input,
+.subscribe button {
+    height: 2.65rem;
+    padding: 0 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font: inherit;
+}
+
+.subscribe input {
+    min-width: 0;
+    flex: 1;
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.subscribe input::placeholder {
+    color: var(--muted);
+}
+
+.subscribe button {
+    border-color: var(--forest);
+    background: var(--forest);
+    color: var(--paper);
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.subscribe button:hover {
+    background: var(--forest-dark);
+}
+
+.subscribe button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.subscribe-success {
+    color: var(--forest);
+    padding: 0.5rem 0;
+}
+
+.subscribe-fallback,
+.subscribe-invalid {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+}
+
 /* Home sections & Artifact feature */
 .home-section {
     max-width: 700px;
