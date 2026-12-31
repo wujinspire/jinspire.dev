@@ -129,22 +129,5 @@
     {% unless page.layout == 'post' %}
         {% include lang-filter.html %}
     {% endunless %}
-
-
-
-    {% if jekyll.environment == "production" %}
-    <script>
-    fetch('/log', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        page: window.location.pathname,
-        referrer: document.referrer
-      })
-    });
-    </script>
-    {% endif %}
 </body>
 </html>

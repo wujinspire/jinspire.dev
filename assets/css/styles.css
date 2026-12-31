@@ -1497,6 +1497,7 @@ html:lang(zh) .content .post-content li {
 
 .artifact-feature__title {
     margin: 0 0 0.45rem;
+    text-wrap: balance;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 1.25rem;
     font-weight: 500;

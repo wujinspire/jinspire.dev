@@ -1,4 +1,46 @@
 {% if jekyll.environment == "production" %}
-<script data-goatcounter="https://jinspiredev.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-{% endif %} 
+<script>
+(() => {
+    const counter = window.goatcounter = {
+        endpoint: 'https://{{ site.goatcounter }}.goatcounter.com/count',
+        no_onload: true,
+        referrer: url => url.split(/[?#]/)[0]
+    };
+    const ready = new Promise(resolve => {
+        const script = document.createElement('script');
+        script.src = 'https://gc.zgo.at/count.js';
+        script.onload = () => {
+            if (!counter.count || !counter.get_data) return;
+            // count.js includes the raw query string even with a custom path.
+            const getData = counter.get_data;
+            counter.get_data = options => ({ ...getData(options), q: '' });
+            resolve();
+        };
+        document.head.append(script);
+    });
+
+    function track(hit) {
+        if (document.hidden) {
+            document.addEventListener('visibilitychange', () => track(hit), { once: true });
+            return;
+        }
+        ready.then(() => counter.count(hit));
+    }
+    window.trackJinspire = track;
+
+    {% if include.slides %}
+    // The deck sets the title on first render and on deck changes, never on page turns.
+    let previous;
+    new MutationObserver(() => {
+        const requested = new URLSearchParams(location.search).get('deck');
+        const deck = ['gemm', 'gemm-en'].includes(requested) ? requested : 'gemm';
+        if (deck === previous) return;
+        previous = deck;
+        track({ path: '/slides/?deck=' + deck, title: document.title });
+    }).observe(document.querySelector('title'), { childList: true });
+    {% else %}
+    track({ path: location.pathname });
+    {% endif %}
+})();
+</script>
+{% endif %}

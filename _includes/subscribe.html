@@ -49,6 +49,19 @@
     const email = form.elements.email;
     const fallback = form.querySelector('.subscribe-fallback');
     const invalid = form.querySelector('.subscribe-invalid');
+    const language = () => document.documentElement.lang === 'zh' ? 'zh' : 'en';
+    const viewed = new Set();
+
+    function recordView() {
+        const lang = language();
+        if (row.hidden || viewed.has(lang)) return;
+        viewed.add(lang);
+        window.trackJinspire?.({
+            event: true,
+            path: 'subscribe-view-' + lang,
+            title: 'Subscription form viewed (' + lang + ')'
+        });
+    }
 
     function request(name, data) {
         return fetch('https://kevhqfezggszlrqwgeto.supabase.co/rest/v1/rpc/' + name, {
@@ -68,15 +81,24 @@
         if (button.disabled || form.elements.website.value) return;
         invalid.hidden = fallback.hidden = true;
         email.readOnly = button.disabled = true;
+        const lang = language();
+        recordView();
         const response = await request('subscribe', {
             email: email.value,
-            language: document.documentElement.lang
+            language: lang
         });
 
         if (response?.ok) {
             form.reset();
             row.hidden = true;
             form.querySelector('.subscribe-success').hidden = false;
+            observer.disconnect();
+            langChanges.disconnect();
+            window.trackJinspire?.({
+                event: true,
+                path: 'subscribe-success-' + lang,
+                title: 'Subscription submitted (' + lang + ')'
+            });
             return;
         }
         email.readOnly = button.disabled = false;
@@ -90,9 +112,15 @@
 
     fallback.hidden = true;
     row.hidden = false;
+    let checked = false;
+    const langChanges = new MutationObserver(recordView);
     const observer = new IntersectionObserver(async ([entry]) => {
+        langChanges.disconnect();
         if (!entry.isIntersecting) return;
-        observer.disconnect();
+        langChanges.observe(document.documentElement, { attributeFilter: ['lang'] });
+        recordView();
+        if (checked) return;
+        checked = true;
         const response = await request('subscriptions_open');
         const open = response?.ok && await response.json();
         if (!open && !button.disabled) fallback.hidden = false;

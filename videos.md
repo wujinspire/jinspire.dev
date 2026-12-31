@@ -11,16 +11,19 @@ permalink: /videos
   <p class="videos-intro" data-lang="zh">
     这里收录了我发布在
     <a href="https://www.youtube.com/@ez.encoder.academy" target="_blank" rel="noopener">EZ.Encoder Academy</a>
-    的中文技术视频，聚焦大模型底层算力与系统原理（GEMM、Flash Attention 等）、Ilya Sutskever Top 30 经典论文精读，以及硅谷 AI 创业观察。部分视频配有交互式讲义，方便边看边动手操作。
+    的中文技术视频，主题包括 Lean 4 与数学证明、大模型底层算力与系统原理、Ilya Sutskever Top 30 论文精读和硅谷 AI 创业观察。部分视频配有交互式讲义。
   </p>
   <p class="videos-intro" data-lang="en">
     A collection of my Chinese-language technical talks published on
     <a href="https://www.youtube.com/@ez.encoder.academy" target="_blank" rel="noopener">EZ.Encoder Academy</a>,
-    covering GPU &amp; LLM systems (GEMM, Flash Attention), Ilya Sutskever's Top 30 papers, and Silicon Valley AI startups.
+    covering mathematical proofs in Lean 4, GPU and LLM systems, Ilya Sutskever's Top 30 papers,
+    and Silicon Valley AI startups.
     Interactive English slides are available for the GEMM talk.
   </p>
 
   <div class="video-list">
+    {% include lean-video.html heading="h2" %}
+
     <div class="artifact-feature">
       <a
         href="https://www.youtube.com/watch?v=4_y7HIGa1bk"

@@ -20,6 +20,13 @@ Writing about curiosity, insights, and reflection.
 - Post pages have a scroll‑aware Catalog FAB that appears after the hero header and aligns with the content column.
 - `_site/` is generated and not tracked.
 
+## Analytics
+- GoatCounter records one form view per visible language per page and successful submissions
+  as `subscribe-view-zh`, `subscribe-success-zh` and their `-en` counterparts. Repeat addresses
+  also receive a success response. Use the private subscriber records to measure list growth.
+- When updating the slide bundle, keep the front matter and analytics include in
+  `slides/index.html`. Keep the public deck IDs in `_includes/analytics.html` in sync.
+
 ## Local Dev Environment
 - Ruby: 2.6.x works; modern Ruby via `rbenv` recommended.
 - RubyGems: 3.2.3+ recommended to silence Bundler warning.
