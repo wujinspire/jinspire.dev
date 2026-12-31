@@ -2,61 +2,90 @@
 layout: default
 ---
 <section class="home-intro">
-    <p class="home-tagline" data-lang="en">{{ site.description }}</p>
-    <p class="home-tagline" data-lang="zh">记录好奇、洞察与思考。</p>
-    <div class="author-bio" data-lang="en">
-        <span class="author-bio__label">About the author</span>
-        <p>
+    <strong data-lang="en">Jin Wu</strong>
+    <strong data-lang="zh">武进</strong>
+    <p class="home-tagline" data-lang="en">I build open models at Reflection AI.</p>
+    <p class="home-tagline" data-lang="zh">在 Reflection AI 做开放模型，也写读书随笔。</p>
+    <button class="home-toggle" type="button" aria-controls="author-bio" hidden>
+        <span data-lang="en">About</span><span data-lang="zh">关于我</span>
+    </button>
+    <a href="{{ '/artifacts' | relative_url }}">
+        <span data-lang="en">Artifacts</span><span data-lang="zh">项目</span> →
+    </a>
+    <div id="author-bio">
+        <p data-lang="en">
             Jin Wu, Ph.D., is an ex-Google engineer, former founder, and now
             Reflection AI's first Chinese employee building open models.
             Jin enjoys reading books, constantly studies research infrastructure,
             vibe codes for fun, and rarely misses a good hackathon.
         </p>
-    </div>
-    <div class="author-bio" data-lang="zh">
-        <span class="author-bio__label">关于作者</span>
-        <p>
+        <p data-lang="zh">
             武进，博士，曾任 Google 工程师，也曾创业，现为 Reflection AI
             首位中国员工，参与开放模型研发。他喜欢阅读，持续研究科研基础设施，
             也会为了兴趣做些氛围编程，并且很少错过一场精彩的黑客松。
         </p>
     </div>
-    <a
-        href="{{ '/artifacts' | relative_url }}"
-        class="projects-link"
-        data-lang="en"
-    >Artifacts →</a>
-    <a
-        href="{{ '/artifacts' | relative_url }}"
-        class="projects-link"
-        data-lang="zh"
-    >项目 →</a>
 </section>
 
-{% include subscribe.html %}
+<div class="home-feed">
+    <section>
+        <div class="home-heading">
+            <h2 data-lang="en">Latest</h2>
+            <h2 data-lang="zh">最新</h2>
+            <a href="{{ '/videos' | relative_url }}">
+                <span data-lang="en">All videos</span><span data-lang="zh">全部视频</span> →
+            </a>
+        </div>
+        {% include lean-video.html heading="h3" %}
+    </section>
 
-<section class="home-section">
-    <h2 class="section-label" data-lang="en">Latest</h2>
-    <h2 class="section-label" data-lang="zh">最新</h2>
+    <section>
+        <div class="home-heading">
+            <h2 data-lang="en">Writing</h2>
+            <h2 data-lang="zh">文章</h2>
+            <button class="home-toggle" type="button" aria-controls="writing" hidden>
+                <span class="show-more">
+                    <span data-lang="en">More writing</span><span data-lang="zh">更多文章</span>
+                </span>
+                <span class="show-less">
+                    <span data-lang="en">Show less</span><span data-lang="zh">收起</span>
+                </span>
+            </button>
+        </div>
+        <div id="writing">
+            {% assign languages = "en,zh" | split: "," %}
+            {% for lang in languages %}
+            <div class="catalog" data-lang="{{ lang }}">
+                {% assign posts = site.posts | where: "lang", lang %}
+                {% for post in posts %}
+                <a class="post-card" href="{{ post.url | relative_url }}">
+                    <time class="post-card__date" datetime="{{ post.date | date_to_xmlschema }}">
+                        {% if lang == 'zh' %}
+                            {{ post.date | date: "%Y.%m.%d" }}
+                        {% else %}
+                            {{ post.date | date: "%b %-d, %Y" }}
+                        {% endif %}
+                    </time>
+                    <h3 class="post-card__title">{{ post.title }}</h3>
+                </a>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
 
-    {% include lean-video.html heading="h3" %}
-</section>
+    {% include subscribe.html %}
+</div>
 
-<section class="home-section">
-    <h2 class="section-label" data-lang="en">Writing</h2>
-    <h2 class="section-label" data-lang="zh">文章</h2>
-    <div class="catalog">
-    {% for post in site.posts %}
-        <a class="post-card" href="{{ post.url | relative_url }}" data-lang="{{ post.lang | default: 'en' }}">
-            <time class="post-card__date" datetime="{{ post.date | date_to_xmlschema }}">
-                {% if post.lang == 'zh' %}
-                    {{ post.date | date: "%Y年%m月%d日" }}
-                {% else %}
-                    {{ post.date | date: "%b %d, %Y" }}
-                {% endif %}
-            </time>
-            <h2 class="post-card__title">{{ post.title }}</h2>
-        </a>
-    {% endfor %}
-    </div>
-</section>
+<script>
+document.querySelectorAll('.home-toggle').forEach(button => {
+    const section = document.getElementById(button.getAttribute('aria-controls'));
+    function expand(open) {
+        button.setAttribute('aria-expanded', String(open));
+        section.classList.toggle('collapsed', !open);
+    }
+    expand(false);
+    button.hidden = false;
+    button.addEventListener('click', () => expand(button.getAttribute('aria-expanded') !== 'true'));
+});
+</script>
