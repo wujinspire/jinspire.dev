@@ -1,20 +1,36 @@
 {% for video in site.data.lean %}
 {% assign cover = '/assets/images/artifacts/lean-' | append: video.lang | append: '.png' %}
+{% if page.layout == 'home' %}
+<a class="artifact-feature" data-lang="{{ video.lang }}" href="{{ video.url }}"
+   target="_blank" rel="noopener">
+    <div class="artifact-feature__thumb">
+        <img src="{{ cover | relative_url }}" alt="">
+        <span class="video-duration">{{ video.duration }}</span>
+    </div>
+    <div class="artifact-feature__body">
+        <div class="video-meta">
+            <span class="youtube-label">
+                <svg width="19" height="14" viewBox="0 0 24 17" aria-hidden="true">
+                    <rect width="24" height="17" rx="5" fill="#f03"/>
+                    <path d="M10 4.7v7.6l6.5-3.8Z" fill="white"/>
+                </svg>
+                YouTube ↗
+            </span>
+            <span>{{ video.date_label }}</span>
+        </div>
+        <{{ include.heading }} class="artifact-feature__title">{{ video.title }}</{{ include.heading }}>
+    </div>
+</a>
+{% else %}
 <div class="artifact-feature" data-lang="{{ video.lang }}">
     <a href="{{ video.url }}" class="artifact-feature__thumb" target="_blank" rel="noopener">
         <img src="{{ cover | relative_url }}" alt="{{ video.alt | escape }}">
-        {% if page.layout == 'home' %}
-        <span class="video-duration">{{ video.duration }}</span>
-        {% endif %}
     </a>
     <div class="artifact-feature__body">
-        <div class="video-meta">
-            {{ video.date_label }}{% unless page.layout == 'home' %} · {{ video.duration }}{% endunless %}
-        </div>
+        <div class="video-meta">{{ video.date_label }} · {{ video.duration }}</div>
         <{{ include.heading }} class="artifact-feature__title">
             <a href="{{ video.url }}" target="_blank" rel="noopener">{{ video.title }}</a>
         </{{ include.heading }}>
-        {% unless page.layout == 'home' %}
         <p class="artifact-feature__desc">{{ video.description }}</p>
         <div class="artifact-links">
             <a href="{{ video.url }}" class="artifact-link artifact-link--primary"
@@ -22,7 +38,7 @@
             <a href="{{ video.url }}&amp;t={{ video.seconds }}s" class="artifact-link"
                target="_blank" rel="noopener">{{ video.chapter }} ↗</a>
         </div>
-        {% endunless %}
     </div>
 </div>
+{% endif %}
 {% endfor %}
