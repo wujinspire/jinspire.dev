@@ -115,6 +115,22 @@ footer a {
     height: 2.5rem;
 }
 
+.social-link--youtube {
+    min-width: max-content;
+}
+
+.social-link--youtube svg {
+    box-sizing: content-box;
+    padding: 5px 7px;
+    border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+    border-radius: 5px;
+}
+
+.social-link--youtube:is(:hover, :focus-visible) svg {
+    background: var(--wash);
+    border-color: currentColor;
+}
+
 /* Catalog trigger button */
 .catalog-btn {
     display: inline-block;
