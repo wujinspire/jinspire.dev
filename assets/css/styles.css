@@ -115,22 +115,6 @@ footer a {
     height: 2.5rem;
 }
 
-.social-link--youtube {
-    min-width: max-content;
-}
-
-.social-link--youtube svg {
-    box-sizing: content-box;
-    padding: 5px 7px;
-    border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
-    border-radius: 5px;
-}
-
-.social-link--youtube:is(:hover, :focus-visible) svg {
-    background: var(--wash);
-    border-color: currentColor;
-}
-
 /* Catalog trigger button */
 .catalog-btn {
     display: inline-block;
@@ -1608,6 +1592,10 @@ html:lang(zh) .content .post-content li {
 }
 
 @media (width > 42rem) {
+    .home-feed .artifact-feature__title:lang(zh) {
+        font-size: 1.15rem;
+    }
+
     #writing .post-card {
         grid-template-columns: 7.5rem 1fr;
     }
@@ -1657,14 +1645,16 @@ html:lang(zh) .content .post-content li {
 .home-feed .artifact-feature {
     grid-template-columns: 1fr;
     gap: 0.75rem;
-    padding: 0;
+    padding: 0.75rem;
     background: none;
-    border: 0;
+    border-color: color-mix(in srgb, var(--forest) 45%, transparent);
+    border-radius: 5px;
     color: var(--ink);
     text-decoration: none;
 }
 
 .home-feed .artifact-feature:is(:hover, :focus-visible) {
+    border-color: var(--forest);
     color: var(--forest);
 }
 
