@@ -1,0 +1,15 @@
+{% assign featured = site.data.videos | where: 'featured', true %}
+{% for video in featured %}
+<a class="artifact-feature" data-lang="{{ video.lang }}" href="{{ video.url }}"
+   target="_blank" rel="noopener" aria-label="{{ video.title | escape }} · YouTube">
+    <div class="artifact-feature__thumb">
+        <img src="{{ video.cover | relative_url }}" alt="">
+        <span class="video-duration">{{ video.duration }}</span>
+    </div>
+    <div class="artifact-feature__body">
+        {% include youtube-icon.html %}
+        <h3 class="artifact-feature__title">{{ video.title | escape }}</h3>
+        <div class="video-meta">{{ video.date_label }}</div>
+    </div>
+</a>
+{% endfor %}

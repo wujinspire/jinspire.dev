@@ -7,7 +7,7 @@ import { parse } from 'yaml';
 
 const site = resolve(process.env.SITE_DIR || '../_site');
 const config = parse(readFileSync('../_config.yml', 'utf8'));
-const videos = parse(readFileSync('../_data/lean.yml', 'utf8'));
+const videos = parse(readFileSync('../_data/videos.yml', 'utf8'));
 const languages = ['en', 'zh'];
 const origin = 'https://jinspire.test';
 let browser, page;
@@ -109,10 +109,12 @@ test('Every published article has dated, reciprocal translations and working loc
 });
 
 for (const lang of languages) {
-    const video = videos.find(v => v.lang === lang);
+    const episodes = videos.filter(v => v.lang === lang);
+    const video = episodes.find(v => v.featured);
     const channel = config.youtube_channels.find(c => c.lang === lang);
 
     test(lang + ' homepage keeps titles above dates, video and signup separate', async () => {
+        assert.equal(episodes.filter(v => v.featured).length, 1);
         await open('/', lang);
         const card = page.locator('.home-feed .artifact-feature:visible');
         assert.equal(await card.getAttribute('href'), video.url);
@@ -172,15 +174,42 @@ for (const lang of languages) {
         assert.deepEqual(submissions.splice(0), [{ email, language: lang }]);
     });
 
-    test(lang + ' project and video links follow the selected language', async () => {
+    test(lang + ' Artifacts keeps video covers and slides in one project card', async () => {
         await open('/artifacts', lang);
-        const project = page.locator('.project-card[href="/videos"]:visible');
-        const label = (await project.locator('h2').innerText()).trim();
-        assert.equal(label, lang === 'zh' ? '视频' : 'Videos');
-        const deck = await page.locator('.project-card[href*="deck=gemm"]:visible')
-            .getAttribute('href');
-        assert.equal(deck, '/slides/?deck=' + (lang === 'en' ? 'gemm-en' : 'gemm'));
-        await project.click();
+        const card = page.locator('.projects-grid .project-card--videos:visible');
+        assert.equal(await card.getAttribute('data-lang'), lang);
+        const collection = card.locator('a[href="/videos"]');
+        assert.equal(await collection.locator('h2 .youtube-icon').count(), 1);
+        const label = lang === 'zh' ? '全部 ' + episodes.length + ' 期' : 'All videos';
+        assert.equal((await collection.locator('p').innerText()).trim(), label + ' →');
+        const deck = card.locator('a[href*="deck=gemm"]');
+        assert.equal(await deck.getAttribute('href'),
+            '/slides/?deck=' + (lang === 'en' ? 'gemm-en' : 'gemm'));
+        const images = collection.locator('img');
+        const covers = episodes.slice(0, episodes.length >= 4 ? 4 : 2);
+        assert.deepEqual(await images.evaluateAll(imgs => imgs.map(i => i.getAttribute('src'))),
+            covers.map(v => v.cover));
+        await images.evaluateAll(imgs => Promise.all(imgs.map(i => i.decode())));
+
+        for (const width of [1024, 390, 320]) {
+            await page.setViewportSize({ width, height: 840 });
+            const first = await card.boundingBox();
+            const next = await page.locator('.projects-grid > a:visible').first().boundingBox();
+            assert.ok(Math.abs(first.width - next.width) < 1);
+            if (width === 1024) assert.equal(first.y, next.y);
+            assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+            await deck.click({ trial: true });
+            const boxes = await images.evaluateAll(imgs => imgs.map(i => ({
+                x: i.offsetLeft, y: i.offsetTop
+            })));
+            assert.equal(new Set(boxes.map(b => b.x)).size, covers.length === 4 ? 2 : 1);
+            assert.equal(new Set(boxes.map(b => b.y)).size, Math.min(2, covers.length));
+        }
+    });
+
+    test(lang + ' video archive matches Artifacts and the selected channel', async () => {
+        await open('/artifacts', lang);
+        await page.locator('.video-collection:visible img').first().click();
         await page.waitForURL('**/videos');
         assert.equal(await page.locator('html').getAttribute('lang'), lang);
         assert.equal(await page.title(), await page.locator('.videos-page h1:visible').innerText()
@@ -188,6 +217,9 @@ for (const lang of languages) {
         const channelLink = page.locator('.videos-page > .artifact-links:visible a');
         assert.equal(await channelLink.getAttribute('href'), channel.url);
         const cards = page.locator('.video-list .artifact-feature:visible');
+        const links = await cards.locator('h2 a').evaluateAll(as => as.map(a => a.href));
+        assert.deepEqual(links, episodes.map(v => v.url));
+        assert.equal(new Set(links).size, links.length);
         const visible = await cards.evaluateAll(as => [...new Set(as.map(a => a.dataset.lang))]);
         assert.deepEqual(visible, [lang]);
         const featured = cards.filter({ hasText: video.title });

@@ -21,8 +21,10 @@ Bilingual consistency
   Each URL sets the language on first load and refresh. Link back to the matching homepage.
 - Update English and Chinese together. Match the meaning of intros, bios, navigation, form
   messages and calls to action. Use natural phrasing in each language.
-- Share templates and data for repeated content. Use `_config.yml` for channel details and
-  `_data/lean.yml` for featured video details. Check the cover, language, URL, date and duration.
+- Use `_config.yml` for channels and keep `_data/videos.yml` newest first. Pin one video per
+  language with `featured: true` for Home and its header. Check cover, URL, date and duration.
+- Keep videos in one Artifacts card. Use up to four recent covers from that language and
+  link the collage to the full list. Give the GEMM slides a separate link inside the card.
 - Keep language-specific collections accurate. Only list videos available in that language.
   Check counts against the visible list. Verify article dates, reciprocal links and list order.
 - Before publishing, switch languages on desktop and mobile. Check Home, Artifacts, Videos and

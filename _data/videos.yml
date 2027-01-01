@@ -1,0 +1,86 @@
+- lang: en
+  featured: true
+  cover: /assets/images/artifacts/lean-en.png
+  url: https://www.youtube.com/watch?v=qUh0dT_9TI8
+  title: The Riemann Hypothesis in Lean 4
+  alt: How Can AI Prove the Riemann Hypothesis?
+  date_label: Dec 30, 2026
+  duration: "28:21"
+  description: >-
+    It takes just a few lines of Lean to state the Riemann hypothesis. How does Lean
+    spot a faulty step in a proof? We start by sorting four numbers, then read the
+    statement of the hypothesis line by line.
+
+- lang: zh
+  featured: true
+  cover: /assets/images/artifacts/lean-zh.png
+  url: https://www.youtube.com/watch?v=w091l24O5EM
+  title: 黎曼猜想证明背后的底层语言 Lean 4
+  alt: AI 如何证明黎曼猜想？
+  date_label: 2026年12月30日
+  duration: "24:20"
+  description: 用 Lean 4 写下黎曼猜想只要几行。证明里有一步推错了，Lean 怎么发现？我们从给四个数排序讲起，再逐行读懂黎曼猜想。
+
+- lang: zh
+  cover: /assets/images/artifacts/gemm-zh.png
+  url: https://www.youtube.com/watch?v=4_y7HIGa1bk
+  title: "大模型背后的真正主角：同样算矩阵乘法，GPU 上速度为什么能差出 75 倍？"
+  alt: 矩阵乘法 GEMM · 大模型的心脏
+  date_label: 2026年12月13日
+  duration: "27:37"
+  description: 大模型吐出的每一个 token，背后都是 GPU 狂飙的矩阵乘法。从 4×4 手算例子、GPU 硬件层级、算子融合到 Roofline 模型一图打通。
+  slides: gemm
+
+- lang: zh
+  cover: /assets/images/artifacts/flash-attention-zh.png
+  url: https://www.youtube.com/watch?v=CFh-tEf0QGU
+  title: "打破长上下文内存瓶颈！深入拆解 Flash Attention 如何降维平方复杂度"
+  alt: Flash Attention 深度拆解
+  date_label: 2026年06月04日
+  duration: "70:24"
+  description: 从 GPU HBM 与 SRAM 的带宽墙出发，硬核拆解 Flash Attention 的分块计算（Tiling）、Online Softmax 与 IO 复杂度优化。
+
+- lang: zh
+  cover: /assets/images/artifacts/ai-startups-zh.png
+  url: https://www.youtube.com/watch?v=OrwnTBAsXYk
+  title: "盘点 2025 年硅谷十大 AI 创业公司"
+  alt: 盘点 2025 年硅谷十大 AI 创业公司
+  date_label: 2025年12月29日
+  duration: "16:13"
+  description: 盘点 2025 年硅谷最具代表性的十家 AI 创业公司，梳理背后的技术路线、产品形态与行业竞争格局。
+
+- lang: zh
+  cover: https://i.ytimg.com/vi/PfI7R-MQRpE/maxresdefault.jpg
+  url: https://www.youtube.com/watch?v=PfI7R-MQRpE
+  title: "[Ilya Top 30] 流水线并行开山之作 GPipe（第 9 篇）"
+  alt: Ilya Top 30 GPipe 流水线并行
+  date_label: 2025年12月03日
+  duration: "11:22"
+  description: Ilya Sutskever 推荐第 9 篇：用微批次流水线并行与激活重计算突破单卡显存墙，奠定超大模型分布式训练基础。
+
+- lang: zh
+  cover: https://i.ytimg.com/vi/upr6twBEK6k/maxresdefault.jpg
+  url: https://www.youtube.com/watch?v=upr6twBEK6k
+  title: "[Ilya Top 30] 精讲 Scaling Laws｜“大力出奇迹”还成立吗？（第 22 篇）"
+  alt: Ilya Top 30 Scaling Laws
+  date_label: 2025年10月21日
+  duration: "44:31"
+  description: Ilya Sutskever 推荐第 22 篇：拆解算力、参数量与数据量的幂律关系，理解大模型缩放定律背后的核心直觉。
+
+- lang: zh
+  cover: https://i.ytimg.com/vi/E3gyD59YZCc/maxresdefault.jpg
+  url: https://www.youtube.com/watch?v=E3gyD59YZCc
+  title: "[Ilya Top 30] Andrej Karpathy 的经典博客：RNN 的惊人效果（第 2 篇）"
+  alt: Ilya Top 30 Karpathy RNN
+  date_label: 2025年09月09日
+  duration: "33:31"
+  description: Ilya Sutskever 推荐第 2 篇：重读 Karpathy 的《The Unreasonable Effectiveness of RNNs》，回到序列生成建模的直觉起点。
+
+- lang: zh
+  cover: https://i.ytimg.com/vi/yukH6wUAX58/maxresdefault.jpg
+  url: https://www.youtube.com/watch?v=yukH6wUAX58
+  title: "[Ilya Top 30] 复杂熵：复杂动力学第一法则（第 1 篇）"
+  alt: Ilya Top 30 复杂熵
+  date_label: 2025年09月04日
+  duration: "33:26"
+  description: Ilya Sutskever 推荐第 1 篇：从咖啡与牛奶混合的经典思想实验出发，理解混沌、秩序与复杂度之间的演化规律。

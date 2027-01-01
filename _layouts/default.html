@@ -64,7 +64,8 @@
                                     L9.394 13.229Z M3.711 2.4H6.611L19.789 21.6H16.889Z"/>
                             </svg>
                         </a>
-                        {% for video in site.data.lean %}
+                        {% assign featured = site.data.videos | where: 'featured', true %}
+                        {% for video in featured %}
                         <a
                             href="{{ video.url }}"
                             data-lang="{{ video.lang }}"
