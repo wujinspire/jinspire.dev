@@ -12,7 +12,7 @@ title: Artifacts
   <div class="projects-grid">
     <a href="{{ '/videos' | relative_url }}" class="project-card" data-lang="zh">
       <img class="project-card__art project-card__art--slide" src="{{ '/assets/images/artifacts/lean-zh.png' | relative_url }}" alt="黎曼猜想与 Lean 4" loading="lazy">
-      <h2>YouTube 视频</h2>
+      <h2>{% include youtube-icon.html %} YouTube 视频</h2>
       <p>黎曼猜想与 Lean 4、大模型底层算力、Ilya Top 30 与 AI 观察 · 共 8 期</p>
     </a>
 
@@ -42,8 +42,8 @@ title: Artifacts
 
     <a href="{{ '/videos' | relative_url }}" class="project-card" data-lang="en">
       <img class="project-card__art project-card__art--slide" src="{{ '/assets/images/artifacts/lean-en.png' | relative_url }}" alt="The Riemann Hypothesis and Lean 4" loading="lazy">
-      <h2>YouTube Videos</h2>
-      <p>Lean 4 in English and Mandarin, plus talks on LLM systems, AI papers and startups</p>
+      <h2>{% include youtube-icon.html %} YouTube Videos</h2>
+      <p>How Lean 4 checks proofs and expresses the Riemann hypothesis</p>
     </a>
 
     <a href="{{ '/slides/?deck=gemm-en' | relative_url }}" class="project-card" data-lang="en" target="_blank" rel="noopener">

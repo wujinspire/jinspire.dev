@@ -19,15 +19,11 @@ permalink: /videos
     这里收录了我的中文技术视频，主题包括 Lean 4 与数学证明、大模型底层算力与系统原理、
     Ilya Sutskever Top 30 论文精读和硅谷 AI 创业观察。部分视频配有交互式讲义。
   </p>
-  <p class="videos-intro" data-lang="en">
-    Watch my Lean 4 talk in English or switch to 中文 for the Mandarin version.
-    The earlier talks are in Mandarin, with interactive English slides for GEMM.
-  </p>
 
   <div class="video-list">
     {% include lean-video.html heading="h2" %}
 
-    <div class="artifact-feature">
+    <div class="artifact-feature" data-lang="zh">
       <a
         href="https://www.youtube.com/watch?v=4_y7HIGa1bk"
         class="artifact-feature__thumb"
@@ -73,7 +69,7 @@ permalink: /videos
       </div>
     </div>
 
-    <div class="artifact-feature">
+    <div class="artifact-feature" data-lang="zh">
       <a
         href="https://www.youtube.com/watch?v=CFh-tEf0QGU"
         class="artifact-feature__thumb"
@@ -107,7 +103,7 @@ permalink: /videos
       </div>
     </div>
 
-    <div class="artifact-feature">
+    <div class="artifact-feature" data-lang="zh">
       <a
         href="https://www.youtube.com/watch?v=OrwnTBAsXYk"
         class="artifact-feature__thumb"
@@ -141,7 +137,7 @@ permalink: /videos
       </div>
     </div>
 
-    <div class="artifact-feature">
+    <div class="artifact-feature" data-lang="zh">
       <a
         href="https://www.youtube.com/watch?v=PfI7R-MQRpE"
         class="artifact-feature__thumb"
@@ -175,7 +171,7 @@ permalink: /videos
       </div>
     </div>
 
-    <div class="artifact-feature">
+    <div class="artifact-feature" data-lang="zh">
       <a
         href="https://www.youtube.com/watch?v=upr6twBEK6k"
         class="artifact-feature__thumb"
@@ -209,7 +205,7 @@ permalink: /videos
       </div>
     </div>
 
-    <div class="artifact-feature">
+    <div class="artifact-feature" data-lang="zh">
       <a
         href="https://www.youtube.com/watch?v=E3gyD59YZCc"
         class="artifact-feature__thumb"
@@ -243,7 +239,7 @@ permalink: /videos
       </div>
     </div>
 
-    <div class="artifact-feature">
+    <div class="artifact-feature" data-lang="zh">
       <a
         href="https://www.youtube.com/watch?v=yukH6wUAX58"
         class="artifact-feature__thumb"
