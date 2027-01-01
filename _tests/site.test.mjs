@@ -44,7 +44,7 @@ after(async () => browser?.close());
 async function open(path, lang) {
     const response = await page.goto(origin + path);
     assert.equal(response.status(), 200, path);
-    if (lang) await page.locator('button.lang-tab[data-lang=' + lang + ']').click();
+    if (lang) await page.locator('.lang-tab[data-lang=' + lang + ']').click();
 }
 
 async function writing(section) {
@@ -54,6 +54,22 @@ async function writing(section) {
         date: card.querySelector('time').dateTime
     })));
 }
+
+test('Home URLs override a previous language and survive reloads', async () => {
+    for (const [path, lang, other] of [['/cn/', 'zh', 'en'], ['/', 'en', 'zh']]) {
+        await open(path);
+        assert.equal(await page.locator('html').getAttribute('lang'), lang);
+        const intro = page.locator('.home-tagline:visible');
+        assert.equal(await intro.getAttribute('data-lang'), lang);
+        const description = await page.locator('meta[name=description]').getAttribute('content');
+        assert.equal(description, (await intro.textContent()).trim());
+        assert.equal(await page.locator('.site-bar h1 a:visible').getAttribute('href'), path);
+        await page.locator('.lang-tab[data-lang=' + other + ']').click();
+        await page.reload();
+        assert.equal(new URL(page.url()).pathname, other === 'zh' ? '/cn/' : '/');
+        assert.equal(await page.locator('html').getAttribute('lang'), other);
+    }
+});
 
 test('Every published article has dated, reciprocal translations and working local links', async () => {
     const files = readdirSync(site, { recursive: true })
@@ -73,6 +89,8 @@ test('Every published article has dated, reciprocal translations and working loc
             assert.equal(date.slice(0, 10).replaceAll('-', '/'), path.slice(1, 11), path);
             await open(path);
             assert.equal(await page.locator('html').getAttribute('lang'), lang, path);
+            const home = await page.locator('.site-bar .nav-link:visible').getAttribute('href');
+            assert.equal(home, lang === 'zh' ? '/cn/' : '/', path);
             assert.equal(await page.locator('article > h1').innerText(), title, path);
             const pair = path.replace('.' + lang + '.html', '.' + other + '.html');
             const otherTab = page.locator('.lang-tab:not(.active)');
@@ -118,16 +136,21 @@ for (const lang of languages) {
                 const title = card.querySelector('h3');
                 const icon = card.querySelector('svg');
                 const date = card.querySelector('.video-meta');
+                const iconCenter = (rect(icon).top + rect(icon).bottom) / 2;
+                const textCenter = (rect(title).top + rect(date).bottom) / 2;
                 const bg = el => getComputedStyle(el).backgroundColor;
                 const posts = [...document.querySelectorAll('.post-card')].filter(a => a.offsetWidth);
                 const edges = [...document.querySelectorAll('.social-link svg')].filter(s => s.clientWidth)
                     .map(svg => [...svg.children].map(rect));
                 const left = i => Math.min(...edges[i].map(r => r.left));
                 const right = i => Math.max(...edges[i].map(r => r.right));
+                const gaps = [left(1) - right(0), left(2) - right(1)];
                 return {
                     fits: document.documentElement.scrollWidth <= innerWidth,
-                    aligned: Math.abs((left(1) - right(0)) - (left(2) - right(1))) < 0.5,
-                    icon: rect(icon).right < rect(title).left && rect(icon).width > 0,
+                    aligned: Math.abs(gaps[0] - gaps[1]) < 0.5,
+                    spacing: gaps.every(gap => Math.abs(gap - (innerWidth > 672 ? 14.6 : 10.3)) < 0.5),
+                    icon: rect(icon).right < rect(title).left && rect(icon).height >= 22 &&
+                        Math.abs(iconCenter - textCenter) < 1,
                     video: rect(title).bottom <= rect(date).top && !date.childElementCount,
                     color: bg(card) === bg(signup) && bg(card) !== 'rgba(0, 0, 0, 0)',
                     email: rect(card).bottom < rect(signup).top && !signup.closest('a'),
@@ -135,6 +158,7 @@ for (const lang of languages) {
                         const h = a.querySelector('h3'), t = a.querySelector('time');
                         const heading = getComputedStyle(h), stamp = getComputedStyle(t);
                         return rect(h).bottom <= rect(t).top && heading.color !== stamp.color &&
+                            stamp.color === getComputedStyle(date).color &&
                             parseFloat(heading.fontSize) > parseFloat(stamp.fontSize);
                     })
                 };

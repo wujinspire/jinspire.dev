@@ -10,11 +10,15 @@ Layouts & UI
   followed by the full archive. Show each title above its smaller, muted date at all widths.
 - Keep the video card and email form separate. The card and header YouTube icon open the
   featured video in the selected language. The Videos page links to the corresponding channel.
+- Center the red YouTube icon to the left of the title and date together. The date stands alone
+  below the video title. Keep the full-video link free of chapter timestamps.
 - Colors come from the `:root` CSS variables; dark mode swaps them under `prefers-color-scheme: dark`.
 - LinkedIn, X and YouTube appear only in the Home header. Preserve the optical spacing around X.
 - On posts with headings, the Catalog button sits beside the date. Keep it off the home page.
 
 Bilingual consistency
+- The English homepage lives at `/` and the Chinese homepage at `/cn/`. Keep both shareable.
+  Each URL sets the language on first load and refresh. Link back to the matching homepage.
 - Update English and Chinese together. Match the meaning of intros, bios, navigation, form
   messages and calls to action. Use natural phrasing in each language.
 - Share templates and data for repeated content. Use `_config.yml` for channel details and

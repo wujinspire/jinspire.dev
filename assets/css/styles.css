@@ -104,14 +104,13 @@ footer a {
 .social-links {
     display: flex;
     align-items: center;
-    gap: 0.2rem;
-    margin-left: -0.5rem;
+    margin-left: -0.4375rem;
 }
 
 .social-link {
     display: grid;
     place-items: center;
-    width: 2.1rem;
+    width: 1.84rem;
     height: 2.5rem;
 }
 
@@ -813,6 +812,11 @@ html:lang(zh) body {
 }
 
 /* Language tabs */
+html:lang(en) [data-lang="zh"]:not(.lang-tab),
+html:lang(zh) [data-lang="en"]:not(.lang-tab) {
+    display: none;
+}
+
 .lang-tabs {
     display: flex;
     gap: 0.3rem;
@@ -853,6 +857,7 @@ html:lang(zh) body {
     --forest: #1f5a32;
     --forest-dark: #153f24;
     --muted: #5e6c61;
+    --date-color: #707b72;
     --line: #cfd6c8;
     --wash: #e7ecdf;
 }
@@ -955,14 +960,18 @@ header h1 {
     transform: none;
 }
 
-.post-card__date,
 .project-card p,
 .projects-desc,
-.date,
 .post-meta,
-.post-meta .date,
 footer {
     color: var(--muted);
+}
+
+.post-card__date,
+.date,
+.post-meta .date,
+.video-meta {
+    color: var(--date-color);
 }
 
 .post-card__title,
@@ -1160,6 +1169,7 @@ html:lang(zh) .content .post-content li {
         --forest: #8cc59c;
         --forest-dark: #b4dbbf;
         --muted: #9ba79e;
+        --date-color: #909d92;
         --line: #2d3b32;
         --wash: #1f2b24;
     }
@@ -1453,9 +1463,14 @@ html:lang(zh) .content .post-content li {
     gap: 1.25rem;
 }
 
+@media (prefers-contrast: more) {
+    :root {
+        --date-color: var(--ink);
+    }
+}
+
 .video-meta {
     margin-bottom: 0.35rem;
-    color: var(--muted);
     font-size: 0.8rem;
 }
 
@@ -1666,9 +1681,9 @@ html:lang(zh) .content .post-content li {
 
 .home-feed .youtube-icon {
     grid-row: span 2;
-    width: 1.5rem;
+    align-self: center;
+    width: 3.25rem;
     height: auto;
-    margin-top: 0.125rem;
 }
 
 .home-feed .video-meta {
@@ -1691,7 +1706,7 @@ html:lang(zh) .content .post-content li {
 
 .home-feed .artifact-feature__title {
     font-family: inherit;
-    font-size: 1rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     margin: 0;
 }
@@ -1723,11 +1738,11 @@ html:lang(zh) .content .post-content li {
 
 @media (max-width: 42rem) {
     .social-links {
-        gap: 0;
+        margin-left: -0.3125rem;
     }
 
     .social-link {
-        width: 1.9rem;
+        width: 1.575rem;
     }
 
     .home .site-bar {
@@ -1791,13 +1806,8 @@ html:lang(zh) .content .post-content li {
         grid-template-columns: minmax(0, 38%) 1fr;
     }
 
-    .home-feed .artifact-feature__title {
-        font-size: 0.9375rem;
-    }
-
     .home-feed .youtube-icon {
-        width: 1.125rem;
-        margin-top: 0.2rem;
+        width: clamp(2rem, 10vw, 2.75rem);
     }
 
     .home-feed .video-meta,

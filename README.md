@@ -10,7 +10,7 @@ Jin builds open models at Reflection AI, writes essays, and makes videos in Engl
 - Edit originals in `_raw/`; `_posts/` is generated serving output — do not edit it directly. Run `python scripts/translate.py` to generate the serving versions. Layouts live in `_layouts/`, assets in `assets/`, and configuration in `_config.yml`.
 
 ## Terminology
-- Home page: `http://127.0.0.1:4000/` (layout `home`).
+- The English homepage at `/` and Chinese homepage at `/cn/` share the `home` layout.
 - Post page: `http://127.0.0.1:4000/YYYY/MM/DD/slug.html` (layout `post`).
 
 ## UI Conventions

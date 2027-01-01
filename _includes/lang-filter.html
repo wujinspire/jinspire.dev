@@ -1,7 +1,6 @@
 <script>
 (function() {
     const tabs = document.querySelectorAll('.lang-tab');
-    const items = document.querySelectorAll('[data-lang]');
     const stored = localStorage.getItem('lang') === 'zh' ? 'zh' : 'en';
 
     function setLang(lang) {
@@ -9,12 +8,6 @@
         const heading = document.querySelector('h1[data-lang="' + lang + '"]');
         if (heading) document.title = heading.textContent.trim() + ' · ' + {{ site.title | jsonify }};
         tabs.forEach(t => t.classList.toggle('active', t.dataset.lang === lang));
-        items.forEach(el => {
-            if (!el.classList.contains('lang-tab')) {
-                const langs = el.dataset.lang.split(' ');
-                el.style.display = langs.includes(lang) ? '' : 'none';
-            }
-        });
         localStorage.setItem('lang', lang);
     }
 
