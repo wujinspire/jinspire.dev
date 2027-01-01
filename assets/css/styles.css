@@ -1403,31 +1403,7 @@ html:lang(zh) .content .post-content li {
     color: var(--paper);
 }
 
-.project-card--videos {
-    position: relative;
-}
-
-.video-collection {
-    display: block;
-    text-decoration: none;
-}
-
-.video-collection::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-}
-
-.project-card--videos > a[target] {
-    position: relative;
-    display: inline-block;
-    margin-top: 0.5rem;
-    font-size: 0.85rem;
-    text-decoration: none;
-}
-
-.project-card--videos > a[target]:hover,
-.video-collection:hover p {
+.project-card--videos:hover p {
     text-decoration: underline;
     text-underline-offset: 0.2em;
 }

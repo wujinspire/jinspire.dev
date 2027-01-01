@@ -14,31 +14,21 @@ title: Artifacts
     {% assign videos = site.data.videos | where: 'lang', channel.lang %}
     {% assign covers = 4 %}
     {% if videos.size < 4 %}{% assign covers = 2 %}{% endif %}
-    <div class="project-card project-card--videos" data-lang="{{ channel.lang }}">
-      <a href="{{ '/videos' | relative_url }}" class="video-collection">
-        <div class="project-card__art video-grid">
-          {% for video in videos limit:covers %}
-          <img src="{{ video.cover | relative_url }}" alt="" loading="lazy">
-          {% endfor %}
-        </div>
-        <h2>
-          {% include youtube-icon.html %}
-          {% if channel.lang == 'zh' %}视频列表{% else %}Videos{% endif %}
-        </h2>
-        <p>
-          {% if channel.lang == 'zh' %}全部 {{ videos.size }} 期{% else %}All videos{% endif %} →
-        </p>
-      </a>
-      {% if channel.lang == 'zh' %}
-      <a href="{{ '/slides/?deck=gemm' | relative_url }}" target="_blank" rel="noopener">
-        GEMM 交互讲义 ↗
-      </a>
-      {% else %}
-      <a href="{{ '/slides/?deck=gemm-en' | relative_url }}" target="_blank" rel="noopener">
-        GEMM interactive slides ↗
-      </a>
-      {% endif %}
-    </div>
+    <a href="{{ '/videos' | relative_url }}" class="project-card project-card--videos"
+       data-lang="{{ channel.lang }}">
+      <div class="project-card__art video-grid">
+        {% for video in videos limit:covers %}
+        <img src="{{ video.cover | relative_url }}" alt="" loading="lazy">
+        {% endfor %}
+      </div>
+      <h2>
+        {% include youtube-icon.html %}
+        {% if channel.lang == 'zh' %}视频列表{% else %}Videos{% endif %}
+      </h2>
+      <p>
+        {% if channel.lang == 'zh' %}全部 {{ videos.size }} 期{% else %}All videos{% endif %} →
+      </p>
+    </a>
     {% endfor %}
 
     <a href="https://fiction.jinspire.dev/zh/" class="project-card" data-lang="zh" target="_blank" rel="noopener">

@@ -174,18 +174,16 @@ for (const lang of languages) {
         assert.deepEqual(submissions.splice(0), [{ email, language: lang }]);
     });
 
-    test(lang + ' Artifacts keeps video covers and slides in one project card', async () => {
+    test(lang + ' Artifacts links one video card directly to the archive', async () => {
         await open('/artifacts', lang);
         const card = page.locator('.projects-grid .project-card--videos:visible');
         assert.equal(await card.getAttribute('data-lang'), lang);
-        const collection = card.locator('a[href="/videos"]');
-        assert.equal(await collection.locator('h2 .youtube-icon').count(), 1);
+        assert.equal(await card.getAttribute('href'), '/videos');
+        assert.equal(await page.locator('.projects-grid a[href*="/slides/"]').count(), 0);
+        assert.equal(await card.locator('h2 .youtube-icon').count(), 1);
         const label = lang === 'zh' ? '全部 ' + episodes.length + ' 期' : 'All videos';
-        assert.equal((await collection.locator('p').innerText()).trim(), label + ' →');
-        const deck = card.locator('a[href*="deck=gemm"]');
-        assert.equal(await deck.getAttribute('href'),
-            '/slides/?deck=' + (lang === 'en' ? 'gemm-en' : 'gemm'));
-        const images = collection.locator('img');
+        assert.equal((await card.locator('p').innerText()).trim(), label + ' →');
+        const images = card.locator('img');
         const covers = episodes.slice(0, episodes.length >= 4 ? 4 : 2);
         assert.deepEqual(await images.evaluateAll(imgs => imgs.map(i => i.getAttribute('src'))),
             covers.map(v => v.cover));
@@ -194,11 +192,10 @@ for (const lang of languages) {
         for (const width of [1024, 390, 320]) {
             await page.setViewportSize({ width, height: 840 });
             const first = await card.boundingBox();
-            const next = await page.locator('.projects-grid > a:visible').first().boundingBox();
+            const next = await page.locator('.projects-grid > a:visible').nth(1).boundingBox();
             assert.ok(Math.abs(first.width - next.width) < 1);
             if (width === 1024) assert.equal(first.y, next.y);
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-            await deck.click({ trial: true });
             const boxes = await images.evaluateAll(imgs => imgs.map(i => ({
                 x: i.offsetLeft, y: i.offsetTop
             })));
@@ -209,7 +206,7 @@ for (const lang of languages) {
 
     test(lang + ' video archive matches Artifacts and the selected channel', async () => {
         await open('/artifacts', lang);
-        await page.locator('.video-collection:visible img').first().click();
+        await page.locator('.project-card--videos:visible img').first().click();
         await page.waitForURL('**/videos');
         assert.equal(await page.locator('html').getAttribute('lang'), lang);
         assert.equal(await page.title(), await page.locator('.videos-page h1:visible').innerText()
