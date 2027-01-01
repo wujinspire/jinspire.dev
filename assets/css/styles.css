@@ -1510,6 +1510,7 @@ html:lang(zh) .content .post-content li {
 
 .home-intro {
     flex-wrap: wrap;
+    align-items: center;
     margin-bottom: 1.5rem;
 }
 
@@ -1550,12 +1551,25 @@ html:lang(zh) .content .post-content li {
     content: " −";
 }
 
-.home-intro a,
+.home-intro a {
+    padding: 0.5rem 0.95rem;
+    border-radius: 3px;
+    background: var(--forest);
+    color: var(--paper);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.home-intro a:is(:hover, :focus-visible) {
+    background: var(--forest-dark);
+}
+
 .home-heading a {
     text-decoration: none;
 }
 
-.home-intro a:hover,
 .home-heading a:hover,
 .home-toggle:hover,
 .home-feed .artifact-link:hover {
@@ -1675,12 +1689,17 @@ html:lang(zh) .content .post-content li {
         margin-right: auto;
     }
 
+    .home-intro:has([aria-expanded="true"]) .home-tagline {
+        display: none;
+    }
+
     .home-tagline,
     #author-bio {
         order: 1;
         flex-basis: 100%;
         margin: 0;
         font-size: 0.8125rem;
+        line-height: 1.55;
     }
 
     .home-feed {

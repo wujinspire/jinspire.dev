@@ -6,7 +6,7 @@ layout: default
     <strong data-lang="zh">武进</strong>
     <p class="home-tagline" data-lang="en">I build open models at Reflection AI.</p>
     <p class="home-tagline" data-lang="zh">在 Reflection AI 做开放模型，也写读书随笔。</p>
-    <button class="home-toggle" type="button" aria-controls="author-bio" hidden>
+    <button class="home-toggle" type="button" aria-controls="author-bio" aria-expanded="true" hidden>
         <span data-lang="en">About</span><span data-lang="zh">关于我</span>
     </button>
     <a href="{{ '/artifacts' | relative_url }}">
@@ -84,7 +84,7 @@ document.querySelectorAll('.home-toggle').forEach(button => {
         button.setAttribute('aria-expanded', String(open));
         section.classList.toggle('collapsed', !open);
     }
-    expand(false);
+    expand(button.getAttribute('aria-expanded') === 'true');
     button.hidden = false;
     button.addEventListener('click', () => expand(button.getAttribute('aria-expanded') !== 'true'));
 });
