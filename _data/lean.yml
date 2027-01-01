@@ -1,0 +1,23 @@
+- lang: en
+  url: https://www.youtube.com/watch?v=qUh0dT_9TI8
+  title: The Riemann Hypothesis in Lean 4
+  alt: How Can AI Prove the Riemann Hypothesis?
+  date_label: Dec 30, 2026
+  duration: "28:21"
+  description: >-
+    It takes just a few lines of Lean to state the Riemann hypothesis. How does Lean
+    spot a faulty step in a proof? We start by sorting four numbers, then read the
+    statement of the hypothesis line by line.
+  watch: Watch on YouTube
+  chapter: 14:52 Read the hypothesis in Lean
+  seconds: 892
+- lang: zh
+  url: https://www.youtube.com/watch?v=w091l24O5EM
+  title: 黎曼猜想证明背后的底层语言 Lean 4
+  alt: AI 如何证明黎曼猜想？
+  date_label: 2026年12月30日
+  duration: "24:20"
+  description: 用 Lean 4 写下黎曼猜想只要几行。证明里有一步推错了，Lean 怎么发现？我们从给四个数排序讲起，再逐行读懂黎曼猜想。
+  watch: YouTube 观看
+  chapter: 12:37 逐行读懂黎曼猜想
+  seconds: 757

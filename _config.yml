@@ -4,6 +4,13 @@ description: Writing about curiosity, insights, and reflection.
 baseurl: ""
 url: "https://jinspire.dev"
 goatcounter: jinspiredev  # Replace with your GoatCounter code
+youtube_channels:
+  - lang: en
+    label: English channel · EZ.Encoder Lab
+    url: https://www.youtube.com/@EZ.EncoderLab
+  - lang: zh
+    label: 中文频道 · EZ.Encoder Academy
+    url: https://www.youtube.com/@ez.encoder.academy
 
 # Build settings
 markdown: kramdown

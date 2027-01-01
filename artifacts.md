@@ -43,7 +43,7 @@ title: Artifacts
     <a href="{{ '/videos' | relative_url }}" class="project-card" data-lang="en">
       <img class="project-card__art project-card__art--slide" src="{{ '/assets/images/artifacts/lean-en.png' | relative_url }}" alt="The Riemann Hypothesis and Lean 4" loading="lazy">
       <h2>YouTube Videos</h2>
-      <p>8 talks in Mandarin on Lean 4, LLM systems, AI papers and startups</p>
+      <p>Lean 4 in English and Mandarin, plus talks on LLM systems, AI papers and startups</p>
     </a>
 
     <a href="{{ '/slides/?deck=gemm-en' | relative_url }}" class="project-card" data-lang="en" target="_blank" rel="noopener">

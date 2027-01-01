@@ -1,0 +1,19 @@
+{% assign languages = "en,zh" | split: "," %}
+{% for lang in languages %}
+<div class="catalog" data-lang="{{ lang }}">
+    {% assign posts = site.posts | where: "lang", lang %}
+    {% assign count = include.limit | default: posts.size %}
+    {% for post in posts limit: count %}
+    <a class="post-card" href="{{ post.url | relative_url }}">
+        <time class="post-card__date" datetime="{{ post.date | date_to_xmlschema }}">
+            {% if lang == 'zh' %}
+                {{ post.date | date: "%Y.%m.%d" }}
+            {% else %}
+                {{ post.date | date: "%b %-d, %Y" }}
+            {% endif %}
+        </time>
+        <h3 class="post-card__title">{{ post.title }}</h3>
+    </a>
+    {% endfor %}
+</div>
+{% endfor %}

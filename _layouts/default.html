@@ -59,6 +59,24 @@
                                     l-5.9-8L3.3 22H1l8-9.4Zm3.2 1.7 11.7 16.6h2.4L7.6 3.7Z"/>
                             </svg>
                         </a>
+                        {% for channel in site.youtube_channels %}
+                        <a
+                            href="{{ channel.url }}"
+                            data-lang="{{ channel.lang }}"
+                            class="social-link"
+                            target="_blank"
+                            rel="noopener"
+                            aria-label="{{ channel.label }}"
+                            title="{{ channel.label }}"
+                        >
+                            <svg width="21" height="16" viewBox="0 0 24 18" fill="currentColor"
+                                 aria-hidden="true">
+                                <path fill-rule="evenodd" d="M12 1c-9 0-10 .5-10.8 2.8C.5 6 .5 12
+                                    1.2 14.2 2 16.5 3 17 12 17s10-.5 10.8-2.8c.7-2.2.7-8.2
+                                    0-10.4C22 1.5 21 1 12 1Zm-2.3 4.5v7l6-3.5Z"/>
+                            </svg>
+                        </a>
+                        {% endfor %}
                     </div>
                 {% elsif page.layout == 'post' %}
                     <a href="{{ '/' | relative_url }}" class="nav-link">

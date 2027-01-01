@@ -6,13 +6,13 @@ layout: default
     <strong data-lang="zh">武进</strong>
     <p class="home-tagline" data-lang="en">I build open models at Reflection AI.</p>
     <p class="home-tagline" data-lang="zh">在 Reflection AI 做开放模型，也写读书随笔。</p>
-    <button class="home-toggle" type="button" aria-controls="author-bio" aria-expanded="true" hidden>
+    <button class="home-toggle" type="button" aria-controls="author-bio" aria-expanded="false" hidden>
         <span data-lang="en">About</span><span data-lang="zh">关于我</span>
     </button>
     <a href="{{ '/artifacts' | relative_url }}">
         <span data-lang="en">Artifacts</span><span data-lang="zh">项目</span> →
     </a>
-    <div id="author-bio">
+    <div id="author-bio" hidden>
         <p data-lang="en">
             Jin Wu, Ph.D., is an ex-Google engineer, former founder, and now
             Reflection AI's first Chinese employee building open models.
@@ -30,62 +30,44 @@ layout: default
 <div class="home-feed">
     <section>
         <div class="home-heading">
-            <h2 data-lang="en">Latest</h2>
-            <h2 data-lang="zh">最新</h2>
+            <h2 data-lang="en">Latest Activities</h2>
+            <h2 data-lang="zh">最新动态</h2>
             <a href="{{ '/videos' | relative_url }}">
                 <span data-lang="en">All videos</span><span data-lang="zh">全部视频</span> →
             </a>
         </div>
         {% include lean-video.html heading="h3" %}
+        {% include subscribe.html %}
     </section>
 
-    <section>
+    <section class="latest-writing">
         <div class="home-heading">
-            <h2 data-lang="en">Writing</h2>
-            <h2 data-lang="zh">文章</h2>
-            <button class="home-toggle" type="button" aria-controls="writing" hidden>
-                <span class="show-more">
-                    <span data-lang="en">More writing</span><span data-lang="zh">更多文章</span>
-                </span>
-                <span class="show-less">
-                    <span data-lang="en">Show less</span><span data-lang="zh">收起</span>
-                </span>
-            </button>
+            <h2 data-lang="en">Latest Writing</h2>
+            <h2 data-lang="zh">最新文章</h2>
+            <a href="#writing">
+                <span data-lang="en">All articles</span><span data-lang="zh">全部文章</span> ↓
+            </a>
         </div>
-        <div id="writing">
-            {% assign languages = "en,zh" | split: "," %}
-            {% for lang in languages %}
-            <div class="catalog" data-lang="{{ lang }}">
-                {% assign posts = site.posts | where: "lang", lang %}
-                {% for post in posts %}
-                <a class="post-card" href="{{ post.url | relative_url }}">
-                    <time class="post-card__date" datetime="{{ post.date | date_to_xmlschema }}">
-                        {% if lang == 'zh' %}
-                            {{ post.date | date: "%Y.%m.%d" }}
-                        {% else %}
-                            {{ post.date | date: "%b %-d, %Y" }}
-                        {% endif %}
-                    </time>
-                    <h3 class="post-card__title">{{ post.title }}</h3>
-                </a>
-                {% endfor %}
-            </div>
-            {% endfor %}
-        </div>
+        {% include writing-list.html limit=3 %}
     </section>
-
-    {% include subscribe.html %}
 </div>
 
+<section id="writing">
+    <div class="home-heading">
+        <h2 data-lang="en">All Articles</h2>
+        <h2 data-lang="zh">全部文章</h2>
+    </div>
+    {% include writing-list.html %}
+</section>
+
 <script>
-document.querySelectorAll('.home-toggle').forEach(button => {
-    const section = document.getElementById(button.getAttribute('aria-controls'));
-    function expand(open) {
-        button.setAttribute('aria-expanded', String(open));
-        section.classList.toggle('collapsed', !open);
-    }
-    expand(button.getAttribute('aria-expanded') === 'true');
+(() => {
+    const button = document.querySelector('.home-toggle');
+    const bio = document.getElementById('author-bio');
     button.hidden = false;
-    button.addEventListener('click', () => expand(button.getAttribute('aria-expanded') !== 'true'));
-});
+    button.addEventListener('click', () => {
+        bio.hidden = !bio.hidden;
+        button.setAttribute('aria-expanded', String(!bio.hidden));
+    });
+})();
 </script>

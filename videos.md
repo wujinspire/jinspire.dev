@@ -8,17 +8,20 @@ permalink: /videos
   <h1 data-lang="zh">YouTube 视频</h1>
   <h1 data-lang="en">YouTube Videos</h1>
 
+  {% for channel in site.youtube_channels %}
+  <div class="artifact-links artifact-links--center" data-lang="{{ channel.lang }}">
+    <a href="{{ channel.url }}" class="artifact-link artifact-link--primary"
+       target="_blank" rel="noopener">{{ channel.label }} ↗</a>
+  </div>
+  {% endfor %}
+
   <p class="videos-intro" data-lang="zh">
-    这里收录了我发布在
-    <a href="https://www.youtube.com/@ez.encoder.academy" target="_blank" rel="noopener">EZ.Encoder Academy</a>
-    的中文技术视频，主题包括 Lean 4 与数学证明、大模型底层算力与系统原理、Ilya Sutskever Top 30 论文精读和硅谷 AI 创业观察。部分视频配有交互式讲义。
+    这里收录了我的中文技术视频，主题包括 Lean 4 与数学证明、大模型底层算力与系统原理、
+    Ilya Sutskever Top 30 论文精读和硅谷 AI 创业观察。部分视频配有交互式讲义。
   </p>
   <p class="videos-intro" data-lang="en">
-    A collection of my Chinese-language technical talks published on
-    <a href="https://www.youtube.com/@ez.encoder.academy" target="_blank" rel="noopener">EZ.Encoder Academy</a>,
-    covering mathematical proofs in Lean 4, GPU and LLM systems, Ilya Sutskever's Top 30 papers,
-    and Silicon Valley AI startups.
-    Interactive English slides are available for the GEMM talk.
+    Watch my Lean 4 talk in English or switch to 中文 for the Mandarin version.
+    The earlier talks are in Mandarin, with interactive English slides for GEMM.
   </p>
 
   <div class="video-list">
