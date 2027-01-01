@@ -1,0 +1,11 @@
+{
+  "name": "jinspire-site-checks",
+  "private": true,
+  "scripts": {
+    "test": "node --test site.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "yaml": "2.9.1"
+  }
+}

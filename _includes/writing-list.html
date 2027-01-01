@@ -5,6 +5,7 @@
     {% assign count = include.limit | default: posts.size %}
     {% for post in posts limit: count %}
     <a class="post-card" href="{{ post.url | relative_url }}">
+        <h3 class="post-card__title">{{ post.title }}</h3>
         <time class="post-card__date" datetime="{{ post.date | date_to_xmlschema }}">
             {% if lang == 'zh' %}
                 {{ post.date | date: "%Y.%m.%d" }}
@@ -12,7 +13,6 @@
                 {{ post.date | date: "%b %-d, %Y" }}
             {% endif %}
         </time>
-        <h3 class="post-card__title">{{ post.title }}</h3>
     </a>
     {% endfor %}
 </div>

@@ -16,6 +16,15 @@ title: Artifacts
       <p>黎曼猜想与 Lean 4、大模型底层算力、Ilya Top 30 与 AI 观察 · 共 8 期</p>
     </a>
 
+    <a href="{{ '/slides/?deck=gemm' | relative_url }}" class="project-card" data-lang="zh"
+       target="_blank" rel="noopener">
+      <img class="project-card__art project-card__art--slide"
+           src="{{ '/assets/images/artifacts/gemm-zh.png' | relative_url }}"
+           alt="矩阵乘法（GEMM）交互式讲义" loading="lazy">
+      <h2>矩阵乘法（GEMM）</h2>
+      <p>交互式讲义 · GPU 硬件、分块、算子融合与 Roofline 模型</p>
+    </a>
+
     <a href="https://fiction.jinspire.dev/zh/" class="project-card" data-lang="zh" target="_blank" rel="noopener">
       <img class="project-card__art" src="{{ '/assets/images/artifacts/fiction.jpg' | relative_url }}" alt="" loading="lazy">
       <h2>关于AI的原创科幻小说</h2>

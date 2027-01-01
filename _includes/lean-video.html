@@ -2,19 +2,15 @@
 {% assign cover = '/assets/images/artifacts/lean-' | append: video.lang | append: '.png' %}
 {% if page.layout == 'home' %}
 <a class="artifact-feature" data-lang="{{ video.lang }}" href="{{ video.url }}"
-   target="_blank" rel="noopener">
+   target="_blank" rel="noopener" aria-label="{{ video.title | escape }} · {{ video.watch }}">
     <div class="artifact-feature__thumb">
         <img src="{{ cover | relative_url }}" alt="">
         <span class="video-duration">{{ video.duration }}</span>
     </div>
     <div class="artifact-feature__body">
-        <div class="video-meta">
-            <span class="youtube-label">
-                {% include youtube-icon.html %} YouTube ↗
-            </span>
-            <span>{{ video.date_label }}</span>
-        </div>
+        {% include youtube-icon.html %}
         <{{ include.heading }} class="artifact-feature__title">{{ video.title }}</{{ include.heading }}>
+        <div class="video-meta">{{ video.date_label }}</div>
     </div>
 </a>
 {% else %}
@@ -31,8 +27,6 @@
         <div class="artifact-links">
             <a href="{{ video.url }}" class="artifact-link artifact-link--primary"
                target="_blank" rel="noopener">{{ video.watch }} ↗</a>
-            <a href="{{ video.url }}&amp;t={{ video.seconds }}s" class="artifact-link"
-               target="_blank" rel="noopener">{{ video.chapter }} ↗</a>
         </div>
     </div>
 </div>

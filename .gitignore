@@ -7,6 +7,7 @@ _site/
 # Environment
 .bundle/
 vendor/
+node_modules/
 .env
 
 # Built/served mirrors (not needed in repo)

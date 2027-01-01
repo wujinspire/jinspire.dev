@@ -38,7 +38,18 @@ layout: default
     </div>
 
     <div class="post-content">
-        {{ content }}
+        {% assign body = content %}
+        {% if body contains 'href="https://jinspire.dev/' %}
+            {% assign suffix = '.' | append: page.lang | append: '.html' %}
+            {% assign posts = site.posts | where: "lang", page.lang %}
+            {% for post in posts %}
+                {% assign legacy = post.url | replace: suffix, '.html' %}
+                {% capture old_link %}href="https://jinspire.dev{{ legacy }}"{% endcapture %}
+                {% capture new_link %}href="{{ post.url | relative_url }}"{% endcapture %}
+                {% assign body = body | replace: old_link, new_link %}
+            {% endfor %}
+        {% endif %}
+        {{ body }}
     </div>
 </article>
 

@@ -6,10 +6,24 @@ Scope
 Layouts & UI
 - Home page uses layout `home`; post pages use layout `post`.
 - All pages share the slim `.site-bar` header in `default.html`: left slot, centered site title linking Home, language tabs on the right.
-- The home page shows its intro (`.home-intro`) under the bar, then lists posts as a date + title index.
+- Home has a short intro, a collapsed About section, Latest Activities and four recent articles,
+  followed by the full archive. Show each title above its smaller, muted date at all widths.
+- Keep the video card and email form separate. The card and header YouTube icon open the
+  featured video in the selected language. The Videos page links to the corresponding channel.
 - Colors come from the `:root` CSS variables; dark mode swaps them under `prefers-color-scheme: dark`.
-- Social icons (LinkedIn/X) appear only on the Home header.
-- Post pages expose a Catalog FAB that appears after scrolling past the header (scroll‑aware) and aligns with the content column. Avoid adding the catalog to the Home page.
+- LinkedIn, X and YouTube appear only in the Home header. Preserve the optical spacing around X.
+- On posts with headings, the Catalog button sits beside the date. Keep it off the home page.
+
+Bilingual consistency
+- Update English and Chinese together. Match the meaning of intros, bios, navigation, form
+  messages and calls to action. Use natural phrasing in each language.
+- Share templates and data for repeated content. Use `_config.yml` for channel details and
+  `_data/lean.yml` for featured video details. Check the cover, language, URL, date and duration.
+- Keep language-specific collections accurate. Only list videos available in that language.
+  Check counts against the visible list. Verify article dates, reciprocal links and list order.
+- Before publishing, switch languages on desktop and mobile. Check Home, Artifacts, Videos and
+  a paired post, including the browser title, return links, wrapping and subscription language.
+  Test forms with mocked requests and keep subscriber data out of the public repo.
 
 Do / Don’t
 - Do not commit generated output: `_site/` is excluded. Keep PRs focused on source files.
@@ -29,6 +43,13 @@ Content Workflow
 - The translator does not overwrite existing output; remove stale generated versions before rerunning it.
 - Keep `pair`, `excerpt`, and `translated_by: Gemini` metadata in sync.
 - Verify content changes with `bundle exec jekyll build`.
+
+Regression checks
+- Run `npm --prefix _tests ci --ignore-scripts` after checkout or dependency updates.
+- Run `bundle exec jekyll build` then `npm --prefix _tests test` before publishing.
+  Use Node 22 and Chrome. The tests share one tab and intercept all outgoing requests.
+- Cover stable layout and language rules in `_tests/site.test.mjs`. Compare changeable content
+  with site data. Review translation quality and typography visually in both languages.
 
 Commit Hygiene
 - Use imperative, concise commit messages describing the user‑visible change.

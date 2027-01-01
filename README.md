@@ -3,9 +3,7 @@
 Writing about curiosity, insights, and reflection.
 
 ## About Jin Wu
-- AI-first builder, writer, and ex-Google engineer now crafting products at startup speed.
-- Documenting the journey in both English and Chinese, from vibe coding experiments to founder life.
-- Exploring how humans and AI collaborate, sharing what works (and what does not) in practice.
+Jin builds open models at Reflection AI, writes essays, and makes videos in English and Chinese.
 
 ## Site Quickstart
 - Run `bundle exec jekyll serve` to preview locally.
@@ -16,9 +14,22 @@ Writing about curiosity, insights, and reflection.
 - Post page: `http://127.0.0.1:4000/YYYY/MM/DD/slug.html` (layout `post`).
 
 ## UI Conventions
-- Social icons (L/X) show only on the Home header.
-- Post pages have a scroll‑aware Catalog FAB that appears after the hero header and aligns with the content column.
+- The Home header contains LinkedIn, X and YouTube links.
+- On posts with headings, the Catalog button sits beside the date.
+- Follow the bilingual consistency checks in [AGENTS.md](AGENTS.md) before publishing.
 - `_site/` is generated and not tracked.
+
+## Site checks
+With Node 22 and Chrome installed, run these commands from the project root.
+
+```sh
+npm --prefix _tests ci --ignore-scripts
+bundle exec jekyll build
+npm --prefix _tests test
+```
+
+The tests use local build output and mock subscriptions. GitHub Actions runs them on pushes
+and pull requests. GitHub Pages deploys separately.
 
 ## Analytics
 - GoatCounter records one form view per visible language per page and successful submissions
