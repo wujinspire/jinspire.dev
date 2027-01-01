@@ -1646,8 +1646,8 @@ html:lang(zh) .content .post-content li {
     grid-template-columns: 1fr;
     gap: 0.75rem;
     padding: 0.75rem;
-    background: none;
-    border-color: color-mix(in srgb, var(--forest) 45%, transparent);
+    background: var(--wash);
+    border-color: transparent;
     border-radius: 5px;
     color: var(--ink);
     text-decoration: none;
