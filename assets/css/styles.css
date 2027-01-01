@@ -115,6 +115,11 @@ footer a {
     height: 2.5rem;
 }
 
+.social-link--youtube {
+    /* KEEP this offset to balance the gaps around X. YouTube is ~4px wider than LinkedIn. */
+    margin-inline-start: 2px;
+}
+
 /* Catalog trigger button */
 .catalog-btn {
     display: inline-block;
